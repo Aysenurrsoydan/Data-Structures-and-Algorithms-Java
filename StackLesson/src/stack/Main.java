@@ -1,22 +1,54 @@
 package stack;
 
+import java.util.LinkedList;
+
 public class Main {
 
     public static void main(String[] args) {
 
-        LinkedListStack<Integer> stack = new LinkedListStack<>();
+        // 1. LINKED LIST STACK TESTİ
+        System.out.println("=== LINKED LIST STACK ===");
 
-        stack.push(10);
-        stack.push(20);
-        stack.push(30);
+        LinkedListStack<Integer> linkedStack = new LinkedListStack<>();
 
-        System.out.println("Top element: " + stack.top());
+        linkedStack.push(10);
+        linkedStack.push(20);
+        linkedStack.push(30);
 
-        System.out.println("Removed: " + stack.pop());
+        System.out.println("Top: " + linkedStack.top());
+        System.out.println("Pop: " + linkedStack.pop());
+        System.out.println("New Top: " + linkedStack.top());
 
-        System.out.println("New top: " + stack.top());
 
-        System.out.println("Is empty: " + stack.isEmpty());
+        // 2. ARRAY STACK TESTİ
+        System.out.println("\n=== ARRAY STACK ===");
+
+        ArrayStack<Integer> arrayStack = new ArrayStack<>();
+
+        arrayStack.push(10);
+        arrayStack.push(20);
+        arrayStack.push(30);
+
+        System.out.println("Top: " + arrayStack.top());
+        System.out.println("Pop: " + arrayStack.pop());
+        System.out.println("New Top: " + arrayStack.top());
+        
+        
+     // 3. LIST STACK TESTİ
+        System.out.println("\n=== LIST STACK ===");
+
+        ListStack<Integer> listStack =
+                new ListStack<>(new LinkedList<>());
+
+        listStack.push(10);
+        listStack.push(20);
+        listStack.push(30);
+
+        System.out.println("Top: " + listStack.top());
+        System.out.println("Pop: " + listStack.pop());
+        System.out.println("New Top: " + listStack.top());
+        System.out.println("Is Empty: " + listStack.isEmpty());
 
     }
+    
 }
